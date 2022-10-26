@@ -1,5 +1,15 @@
 # UVM object pack and unpack  
- Pack and unpack are a part of UVM automation macros that are used to pack class variables to convert into bitstream. 
+ Pack and unpack are a part of UVM automation macros that are used to pack class variables to convert into bitstream.   
+|Method | Description |    
+|------|-------|  
+| pack |Performs a bit-wise concatenation of the class contents into an array of type bit.|   
+| pack_bytes | Performs a bit-wise concatenation of the class contents into an array of type byte. |  
+| pack_ints | Performs a bit-wise concatenation of the class contents into an array of type int. |  
+|unpack | Extracts property values from an array of type bit and stores into correct class variable. |  
+| unpack_bytes | Extracts property values from an array of type byte and stores into correct class variable. |  
+|unpack_ints | Extracts property values from an array of type int and stores into correct class variable.|  
+
+
   
 **Why pack and unpack?**
 
