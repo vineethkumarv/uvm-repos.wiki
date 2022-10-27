@@ -9,7 +9,38 @@
 |unpack | Extracts property values from an array of type bit and stores into correct class variable. |  
 | unpack_bytes | Extracts property values from an array of type byte and stores into correct class variable. |  
 |unpack_ints | Extracts property values from an array of type int and stores into correct class variable.|    
-|do_unpack |The do_unpack method is the user-definable hook called by the pack methods.|
+|do_unpack |The do_unpack method is the user-definable hook called by the pack methods.|   
+  
+ **code snippet:**
+    
+    class test extends uvm_test;
+    `uvm_component_utils(test)
+    function  new(string name= "test",uvm_component parent=null);
+      super.new(name,parent);
+    endfunction
+    my_object obj;
+    bit bits[];
+    byte unsigned bytes[];
+    int unsigned ints[];
+    my_object unp_obj;
+     virtual function void build_phase(uvm_phase phase);
+    //super.build_phase(phase);
+    obj=my_object::type_id::create("my_object",this);
+    obj.randomize();
+    obj.print();
+    obj.pack(bits);
+    obj.pack_bytes(bytes);
+    obj.pack_ints(ints);
+    `uvm_info(get_type_name(),$sformatf("pack bitdata=%p",bits),UVM_LOW);
+    `uvm_info(get_type_name(),$sformatf("pack bytedata=%p",bytes),UVM_LOW);
+    `uvm_info(get_type_name(),$sformatf("pack intdata=%p",ints),UVM_LOW);
+    endfunction  
+    endclass
+
+  
+![image](https://user-images.githubusercontent.com/113414009/198195350-6ca7fc5c-2d23-432b-b653-6ca60f81cc60.png)
+  
+                 Fig. Output of the code
  
 **Why pack and unpack?**
 
