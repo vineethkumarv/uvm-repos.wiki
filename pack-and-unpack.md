@@ -27,8 +27,10 @@
     obj=my_object::type_id::create("my_object",this);
     obj.randomize();
     obj.print();
+    $display("before pack values of byte are %p and stream bytes is %p",obj.data,bytes);
     obj.pack(bits);
     obj.pack_bytes(bytes);
+    $display("after pack values of byte are %p and stream bytes is %p",obj.data,bytes);
     obj.pack_ints(ints);
     `uvm_info(get_type_name(),$sformatf("pack bitdata=%p",bits),UVM_LOW);
     `uvm_info(get_type_name(),$sformatf("pack bytedata=%p",bytes),UVM_LOW);
@@ -46,8 +48,8 @@
     endclass
   
 **output:**
-  
-![image](https://user-images.githubusercontent.com/113414009/198236234-9183fc1f-bbc8-4b5b-940f-a2b825b928c0.png)
+   
+![image](https://user-images.githubusercontent.com/113414009/198241661-eb5ac649-6049-4c33-ace5-42ff0dff364c.png)
 
   
                  Fig. Output of the code
