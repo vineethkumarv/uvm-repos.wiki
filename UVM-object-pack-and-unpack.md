@@ -56,7 +56,11 @@
    
 In the above code `obj` is the handle of the my_object class that extends uvm_object.All the properties in the class are packed into bitstream in the `bits` array and all the class properties are packed into bytestream in `bytes` array and into intstream by `ints` array. The main objective of the `pack` is to convert all the object properties into the required stream,for example in the code the array `bytes` stores all the values of the object properties in the form of byte datatype,you can see in the output that the byte type class property is only `data` and the size is 5 bytes but after packing the bytestream `bytes` has 10 values of byte type,this is how the pack works.And unpack helps us to distribute the values to the respective class variables.  
    
-
+**Note**  
+1.do_pack and do_unpack are functions that implement all the packing and unpacking in single function call.
+2.unpack actions are done by the receiver side like instance of same one class can unpack the values packed usong the instance o another class.  
+  
+ 
 **Why pack and unpack?**
 
 In bus protocol,you will be having a large amount of data on particular bus transaction and hence it becomes very tough to extract specific field value from that bus transactions. So we use classes on higher level,so that by using different fields,it becomes easy for you to control the value of those fields.  
