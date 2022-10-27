@@ -54,7 +54,8 @@
   
                  Fig. Output of the code
    
-In the above code `obj` is the handle of the object   
+In the above code `obj` is the handle of the my_object class that extends uvm_object.All the properties in the class are packed into bitstream in the `bits` array and all the class properties are packed into bytestream in `bytes` array and into intstream by `ints` array. The main objective of the `pack` is to convert all the object properties into the required stream,for example in the code the array `bytes` stores all the values of the object properties in the form of byte datatype,you can see in the output that the byte type class property is only `data` and the size is 5 bytes but after packing the bytestream `bytes` has 10 values of byte type,this is how the pack works.And unpack helps us to distribute the values to the respective class variables.  
+   
 
 **Why pack and unpack?**
 
