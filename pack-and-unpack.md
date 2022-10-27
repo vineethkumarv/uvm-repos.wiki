@@ -11,7 +11,7 @@
 |unpack_ints | Extracts property values from an array of type int and stores into correct class variable.|    
 |do_unpack |The do_unpack method is the user-definable hook called by the pack methods.|   
   
- **code snippet:**
+ **code:**
     
     class test extends uvm_test;
     `uvm_component_utils(test)
@@ -23,8 +23,7 @@
     byte unsigned bytes[];
     int unsigned ints[];
     my_object unp_obj;
-     virtual function void build_phase(uvm_phase phase);
-    //super.build_phase(phase);
+    virtual function void build_phase(uvm_phase phase);
     obj=my_object::type_id::create("my_object",this);
     obj.randomize();
     obj.print();
@@ -34,14 +33,27 @@
     `uvm_info(get_type_name(),$sformatf("pack bitdata=%p",bits),UVM_LOW);
     `uvm_info(get_type_name(),$sformatf("pack bytedata=%p",bytes),UVM_LOW);
     `uvm_info(get_type_name(),$sformatf("pack intdata=%p",ints),UVM_LOW);
+    $display("----------------------------------------------------------");
+    unp_obj=my_object::type_id::create("my_object",this);
+    unp_obj.unpack(bits);
+    unp_obj.unpack_bytes(bytes);
+    unp_obj.unpack_ints(ints);
+    unp_obj.print();
+    `uvm_info(get_type_name(),$sformatf("pack bitdata=%p",bits),UVM_LOW);
+    `uvm_info(get_type_name(),$sformatf("pack bytedata=%p",bytes),UVM_LOW);
+    `uvm_info(get_type_name(),$sformatf("pack intdata=%p",ints),UVM_LOW);
     endfunction  
     endclass
+  
+**output:**
+  
+![image](https://user-images.githubusercontent.com/113414009/198236234-9183fc1f-bbc8-4b5b-940f-a2b825b928c0.png)
 
   
-![image](https://user-images.githubusercontent.com/113414009/198195350-6ca7fc5c-2d23-432b-b653-6ca60f81cc60.png)
-  
                  Fig. Output of the code
- 
+   
+In the above code `obj` is the handle of the object   
+
 **Why pack and unpack?**
 
 In bus protocol,you will be having a large amount of data on particular bus transaction and hence it becomes very tough to extract specific field value from that bus transactions. So we use classes on higher level,so that by using different fields,it becomes easy for you to control the value of those fields.  
