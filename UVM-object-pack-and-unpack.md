@@ -40,7 +40,7 @@
     unp_obj.unpack(bits);
     unp_obj.unpack_bytes(bytes);
     unp_obj.unpack_ints(ints);
-    unp_obj.print();
+    //unp_obj.print();
     `uvm_info(get_type_name(),$sformatf("pack bitdata=%p",bits),UVM_LOW);
     `uvm_info(get_type_name(),$sformatf("pack bytedata=%p",bytes),UVM_LOW);
     `uvm_info(get_type_name(),$sformatf("pack intdata=%p",ints),UVM_LOW);
