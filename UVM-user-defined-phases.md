@@ -45,6 +45,33 @@ In this we use handles for `uvm_domain` and `uvm_phase` for adding the user defi
     uvm_domain::get_common_domain().add(u_phase::get(),null,uvm_build_phase::get(),null);  
 Here without any handles we are adding the user defined phase into the domain.  
 
-**3. Use the defined phase.**  
+**3. Use the defined phase.**      
+
+     class test extends uvm_test;                                                                        
+     `uvm_component_utils(test)                                                                        
+     function new(string n="test",uvm_component p=null);                                               
+     super.new(n,p);                                                                                                                                                                  
+     endfunction                                                                                       
+                                                                              
+     virtual task run_phase(uvm_phase phase);                                                          
+     `uvm_info(get_type_name(),$sformatf("in %s phase",phase.get_name()),UVM_MEDIUM);                  
+     endtask                                                                                           
+                                                                                                    
+     virtual function void build_phase(uvm_phase phase);    
+     //uvm_domain u=uvm_domain::get_common_domain();                                                   
+     //uvm_phase up=u.find(uvm_build_phase::get());                                                    
+     uvm_domain::get_common_domain().add(u_phase::get(),null,uvm_build_phase::get(),null);                                                                                                                                                            
+     `uvm_info(get_type_name(),$sformatf("in %s phase",phase.get_name()),UVM_LOW);                     
+     endfunction                                                                                       
+                                                                                                    
+     virtual function void connect_phase(uvm_phase phase);                                              
+     `uvm_info(get_type_name(),$sformatf("in %s phase",phase.get_name()),UVM_LOW);                     
+     endfunction                                                                                                 
+    endclass    
  
+
+
+output: 
+![image](https://user-images.githubusercontent.com/113414009/199685239-8d64a53a-0b3a-4972-b842-5dc3dd431d16.png)
+
     
