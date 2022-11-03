@@ -71,7 +71,8 @@ Here without any handles we are adding the user defined phase into the domain.
  
 
 
-**Output:** 
+**Output:**   
+
 ![image](https://user-images.githubusercontent.com/113414009/199685239-8d64a53a-0b3a-4972-b842-5dc3dd431d16.png)
 
   
