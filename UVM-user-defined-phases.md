@@ -27,20 +27,24 @@ We create a phase by extending it from appropriate base class `uvm_task_phase`,`
      `uvm_info(get_full_name(),$sformatf("in %s phase",phase.get_name()),UVM_MEDIUM);                  
      endfunction                                                                                       
     endclass     
-Here we extended a user defined phase from `uvm_topdown_phase` base class. And in the `exec_func` which is the predefined function that is to be overridden so that the defined function is done as per requirement,we are just printing an info regarding phase.  
+Here we extended a user defined phase from `uvm_topdown_phase` base class. And in the `exec_func` which is the predefined function that is to be overridden so that the defined function is done as per requirement,we are just printing an info regarding phase.   
+ 
 **2. Insert into a schedule.**    
-Inorder to execute a phase it must be added into a domain.A domain is a phasing schedule node representing an independent branch of schedule.We can insert the new user defined phase in between any of the existing phases. And to do so we need to create a handle for the uvm phase scheduler or domain.     
+Inorder to execute a phase it must be added into a domain and that domain is inserted into a schedule.A domain is a phasing schedule node representing an independent branch of schedule.We can insert the new user defined phase in between any of the existing phases. And to do so we need to create a handle for the uvm phase scheduler or domain.     
 We can do that in the following ways:    
    **By using the handles of domain and phase.**  
 
     uvm_domain d=uvm_domain::get_common_domain();                                                     
     uvm_phase up=d.find(uvm_build_phase::get());  
     d.add(user_phase::get(),null,uvm_build_phase::get(),null);   
-In this we use handles for `uvm_domain` and `uvm_phase` for adding the user defined phase `u_phase` into the domain.  
+In this we use handles for `uvm_domain` and `uvm_phase` for adding the user defined phase `u_phase` into the domain.In `add`, The first field is 'instance_field',that should return an instance of a phase,second field is 'with_field',that should represent a phase along with which the user phase should be run,third and fourth fields are 'after and before_fields', to specify the phase after and before which the user phase should be run/inserted respectively. Here the user phase is inserted after `build_phase` as specified.  
+* Both 'with_field' and 'after and before_fields' cannot be given at the same time as they lead to contradiction. So one should be null for other to happen.      
+
 **Without any handles**  
                                                  
     uvm_domain::get_common_domain().add(u_phase::get(),null,uvm_build_phase::get(),null);  
 Here without any handles we are adding the user defined phase into the domain.  
+
 **3. Use the defined phase.**  
  
     
