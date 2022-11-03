@@ -74,4 +74,5 @@ Here without any handles we are adding the user defined phase into the domain.
 output: 
 ![image](https://user-images.githubusercontent.com/113414009/199685239-8d64a53a-0b3a-4972-b842-5dc3dd431d16.png)
 
-    
+  
+Here we created a user defined phase `u_phase` and inserted it after build_phase, as we did mention `before_field` to null,the `u_phase` will be executed just after build_phase.     
