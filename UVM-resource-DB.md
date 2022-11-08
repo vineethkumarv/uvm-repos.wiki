@@ -78,7 +78,7 @@ This function locates the resource by scope and name and writes the value to it.
  **syntax**  
  `uvm_resource_db#(type T =uvm_object)::write_by_name(string scope,  string name,  value)` 
 
-### write_by_type  
+### 9.write_by_type  
 
 This function locates the resource by the scope and writes the value to it. If the resource does not exist it is created.  
 
