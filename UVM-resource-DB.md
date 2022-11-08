@@ -1,6 +1,9 @@
-**uvm_resource_db** is a type-parameterized class that serves the same purpose as congfig_db but **does not follow the hierarchical order**.It is not instantiated and the methods in it are accessed using scope resolution operator because all of the functions in uvm_resource_db#(T) are static, so they must be called using the :: operator.  
+* Resource is container that contain the different type of datas. It is used to supply the data type to different testbenches. With the help of resource db methods we can put the any data type into the resource database and with help of some resource db methods we can retrieve that data type during simulation time.  
+* uvm_resource_db is parent class of uvm_config_db.  
+
+* **uvm_resource_db** is a type-parameterized class that serves the same purpose as congfig_db but **does not follow the hierarchical order**.It is not instantiated and the methods in it are accessed using scope resolution operator because all of the functions in uvm_resource_db#(T) are static, so they must be called using the :: operator.  
  
-Ex: `uvm_resource_db#(int)::set(scope,name,val); `  
+  Ex: `uvm_resource_db#(int)::set(scope,name,val); `  
 
 
 
