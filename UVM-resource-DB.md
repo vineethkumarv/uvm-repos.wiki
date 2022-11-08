@@ -17,7 +17,7 @@ There are several common functions of the uvm_resource_db class that allow you t
 |7.|read_by_name|locate a resource by name and scope and read its value.|
 |8.|write_by_name|write a val into the resources database.|
 |9.|write_by_type|write a val into the resources database.|
-|10.|dump|Dump all the resources in the resource pool.|  
+
 
 ## Methods:  
 
@@ -30,17 +30,17 @@ It gets the resource by the type specified as a parameter in the class. So, ‘s
 
 ### 2.get_by_name  
 
-This function gets a resource by using both the scope and name given when it was added to the database.   
+This function gets a resource by using both the scope and name given when it was added to the database.he rpterr argument indicates whether to generate a warning or not if a resource match is not found.   
 
 **syntax**  
-  `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,   string name)`  
+  `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,   string name,   bit rpterr=1)`  
 
 ### 3.set  
 
-This function creates a new resource in the database with a  scope, name and value that will be used for retrieval  
+This function creates a new resource in the database with a  scope, name and value that will be used for retrieval. The accessor is used for auditting.   
  
 **syntax**  
-`uvm_resource_db#(type T =uvm_object)::set(string scope,  string name ,  value)`  
+`uvm_resource_db#(type T =uvm_object)::set(string scope,  string name ,  value,  uvm_object_accessor = null)`  
 
 ### 4.set_default  
 
@@ -51,40 +51,40 @@ It creates a new resource using name and scope as lookup parameters without writ
 
 ### 5.set_anonymous  
 
-It creates a new resource and writes/ sets val to it using the scope as a lookup parameter. The resource is not updated in the name map as it has no name .But is does have a scope for lookup purposes.    
+It creates a new resource and writes/ sets val to it using the scope as a lookup parameter. The resource is not updated in the name map as it has no name .But is does have a scope for lookup purposes. The accessor is used for auditting.  
 
 **syntax**  
-`uvm_resource_db#(type T =uvm_object)::set_anonymous(string scope,  value)`    
+`uvm_resource_db#(type T =uvm_object)::set_anonymous(string scope,  value,  uvm_object_accessor = null)`    
 
 
 ### 6. read_by_type  
 
-This function locates the resource using only the scope as a lookup and returns the value through an output argument.
+This function locates the resource using only the scope as a lookup and returns the value through an output argument.The accessor is used for auditing. The return bit indicates whether read_by_name is successful or not.  
 
  **syntax**  
- `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,  string name,  value)`  
+ `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,  string name,  value,  uvm_object accessor = null)`  
 
 ### 7. read_by_name  
 
-locate a resource by name and scope and read its value.  The value is returned through the output argument val.  The return value is a bit that indicates whether or not the read was successful.   
+locate a resource by name and scope and read its value.  The value is returned through the output argument val.  The return value is a bit that indicates whether or not the read was successful.The accessor is used for auditing. The return bit indicates whether read_by_name is successful or not.   
  
  **syntax**  
- `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,  value)`  
+ `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,  value,  uvm_object accessor = null)`  
 
 ### 8.write_by_name  
 
-This function locates the resource by scope and name and writes the value to it. If the resource does not exist then it will be created like the set function
+Write a val into the database. First lookup for the resource by name and scope. If it is not located then add a new resource to the database and then write its value.
  
  **syntax**  
- `uvm_resource_db#(type T =uvm_object)::write_by_name(string scope,  string name,  value)` 
+ `uvm_resource_db#(type T =uvm_object)::write_by_name(string scope,  string name,  value, uvm_object accessor = null)` 
 
 ### 9.write_by_type  
 
-This function locates the resource by the scope and writes the value to it. If the resource does not exist it is created.  
+Write a val into the database. First lookup for the resource by type. If it is not located then add a new resource to the database and then write its value. 
 
  
  **syntax**  
- `uvm_resource_db#(type T =uvm_object)::write_by_type(string scope,  value)`  
+ `uvm_resource_db#(type T =uvm_object)::write_by_type(string scope,  value, uvm_object accessor = null)`  
  
 
 
