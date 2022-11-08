@@ -1,5 +1,5 @@
 **uvm_resource_db** is a type-parameterized class that serves the same purpose as congfig_db but **does not follow the hierarchical order**.It is not instantiated and the methods in it are accessed using scope resolution operator.  
-Ex: `uvm_resource_db#(int)::set(scope,name,val);  
+Ex: `uvm_resource_db#(int)::set(scope,name,val); `  
 
 
 
