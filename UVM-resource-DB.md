@@ -1,10 +1,11 @@
-**uvm_resource_db** is a type-parameterized class that serves the same purpose as congfig_db but **does not follow the hierarchical order**.It is not instantiated and the methods in it are accessed using scope resolution operator.  
+**uvm_resource_db** is a type-parameterized class that serves the same purpose as congfig_db but **does not follow the hierarchical order**.It is not instantiated and the methods in it are accessed using scope resolution operator because all of the functions in uvm_resource_db#(T) are static, so they must be called using the :: operator.  
+ 
 Ex: `uvm_resource_db#(int)::set(scope,name,val); `  
 
 
 
 
-There are several common functions of the uvm_resource_db class that allow you to add or retrieve data. The following table highlights the most common functions used.  
+There are several common methods of the uvm_resource_db class that allow you to add or retrieve data. The following table highlights the most common functions used.  
 
 |**Sr. No.**|**Method**|**Description**|
 |------------|----------|----------------|
