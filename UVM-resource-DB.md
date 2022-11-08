@@ -33,20 +33,62 @@ It gets the resource by the type specified as a parameter in the class. So, ‘s
 This function gets a resource by using both the scope and name given when it was added to the database.   
 
 **syntax**  
-  `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,string name)`  
+  `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,   string name)`  
 
 ### 3.set  
 
 This function creates a new resource in the database with a  scope, name and value that will be used for retrieval  
  
 **syntax**  
-`uvm_resource_db#(type T =uvm_object)::set(string scope,string name ,value)`  
+`uvm_resource_db#(type T =uvm_object)::set(string scope,  string name ,  value)`  
 
 ### 4.set_default  
 
 It creates a new resource using name and scope as lookup parameters without writing a new val. The resource will have its default value.  
 
 **syntax**  
-`uvm_resource_db#(type T =uvm_object)::set_default(string scope,string name)` 
+`uvm_resource_db#(type T =uvm_object)::set_default(string scope,  string name)`   
+
+### 5.set_anonymous  
+
+It creates a new resource and writes/ sets val to it using the scope as a lookup parameter. The resource is not updated in the name map as it has no name .But is does have a scope for lookup purposes.    
+
+**syntax**  
+`uvm_resource_db#(type T =uvm_object)::set_anonymous(string scope,  value)`    
+
+
+### 6. read_by_type  
+
+This function locates the resource using only the scope as a lookup and returns the value through an output argument.
+
+ **syntax**  
+ `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,  string name,  value)`  
+
+### 7. read_by_name  
+
+locate a resource by name and scope and read its value.  The value is returned through the output argument val.  The return value is a bit that indicates whether or not the read was successful.   
+ 
+ **syntax**  
+ `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,  value)`  
+
+### 8.write_by_name  
+
+This function locates the resource by scope and name and writes the value to it. If the resource does not exist then it will be created like the set function
+ 
+ **syntax**  
+ `uvm_resource_db#(type T =uvm_object)::write_by_name(string scope,  string name,  value)` 
+
+### write_by_type  
+
+This function locates the resource by the scope and writes the value to it. If the resource does not exist it is created.  
+
+ 
+ **syntax**  
+ `uvm_resource_db#(type T =uvm_object)::write_by_type(string scope,  value)`  
+ 
+
+
+
+
 
            
