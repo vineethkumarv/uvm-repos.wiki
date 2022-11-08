@@ -18,3 +18,35 @@ There are several common functions of the uvm_resource_db class that allow you t
 |8.|write_by_name|write a val into the resources database.|
 |9.|write_by_type|write a val into the resources database.|
 |10.|dump|Dump all the resources in the resource pool.|  
+
+## Methods:  
+
+### 1.get_by_type  
+  
+It gets the resource by the type specified as a parameter in the class. So, ‘scope’ is the only argument for this function.
+
+**syntax**  
+           `uvm_resource_db#(type T =uvm_object)::get_by_type(string scope)`  
+
+### 2.get_by_name  
+
+This function gets a resource by using both the scope and name given when it was added to the database.   
+
+**syntax**  
+  `uvm_resource_db#(type T =uvm_object)::get_by_name(string scope,string name)`  
+
+### 3.set  
+
+This function creates a new resource in the database with a  scope, name and value that will be used for retrieval  
+ 
+**syntax**  
+`uvm_resource_db#(type T =uvm_object)::set(string scope,string name ,value)`  
+
+### 4.set_default  
+
+It creates a new resource using name and scope as lookup parameters without writing a new val. The resource will have its default value.  
+
+**syntax**  
+`uvm_resource_db#(type T =uvm_object)::set_default(string scope,string name)` 
+
+           
