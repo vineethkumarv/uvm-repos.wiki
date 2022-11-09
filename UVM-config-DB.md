@@ -1,0 +1,2 @@
+* helps in passing class properties across hierarchy testbench components.    
+check this https://www.synopsys.com/content/dam/synopsys/services/whitepapers/hierarchical-testbench-configuration-using-uvm.pdf 
