@@ -146,7 +146,15 @@ function new(string n="environ",uvm_component p=null);
   endfunction                                                                                       
 endclass    
 ```
-                                                                                           
+        
+**To be Noted**      
+1.set creates a new resource,and sets the value to it.  
+2.set_default creates a new resource but won't write a value to it and to write a value to that created resource name we use write_by_name,which overrides the existing resource value.  
+3.get_by_type ,returns a packed array that gives the details of the resource and recent value of write_by_type.  
+4.get_by_name ,returns a packed array that gives the details of the resource and recent value of write_by_name.  
+5.to retrieve any value by name use read_by_name.  
+6.to retrieve any value by type use read_by_value.  
+                                                                                  
         
 
            
