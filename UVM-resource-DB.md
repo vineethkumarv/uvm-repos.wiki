@@ -153,7 +153,9 @@ endclass
 3.get_by_type ,returns a packed array that gives the details of the resource and recent value of write_by_type.  
 4.get_by_name ,returns a packed array that gives the details of the resource and recent value of write_by_name.  
 5.to retrieve any value by name use read_by_name.  
-6.to retrieve any value by type use read_by_value.  
+6.to retrieve any value by type use read_by_value.    
+**7.write and read methods do not work if no source is created before them so be careful while using.**  
+8.`rpterr` is a field in `get_by_name` that allows us to restrict the error message if no value or item is found by the given name.  
                                                                                   
         
 
